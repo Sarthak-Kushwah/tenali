@@ -25,6 +25,7 @@ import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import VoiceAssistant from './components/VoiceAssistant';
 import { motion } from 'framer-motion';
 import OnboardingTour from './components/OnboardingTour';
+import SpaceMathGame from './games/SpaceMathGame';
 
 window.React = React;
 console.log("React version:", React.version);
@@ -43898,6 +43899,7 @@ function App() {
 
     'comic-addition': ComicAdditionApp,
     gk: GKApp,                    // General Knowledge
+    spacemath: SpaceMathGame,
     addition: AdditionApp,         // Basic addition
     'column-addition': ColumnAdditionApp, // Column Addition with carries
     'column-multiplication': ColumnMultiplicationApp, // Column Multiplication with carries
@@ -44105,15 +44107,18 @@ function App() {
 
     return (
       <Home
-        onSelect={(key) => {
-          if (key === 'goalpractice') {
-            setMode('goalpractice');
-          } else {
-            setMode(key);
-            setIsGoalMode(false);
-          }
-        }}
-      />
+  onSelect={(key) => {
+    if (key === 'goalpractice') {
+      setMode('goalpractice');
+    } else if (key === 'spacemath') {
+      setMode('spacemath');
+      setIsGoalMode(false);
+    } else {
+      setMode(key);
+      setIsGoalMode(false);
+    }
+  }}
+/>
     );
   };
 
@@ -44363,6 +44368,42 @@ function Home({ onSelect, completedTopics = [], goldMastery = [], coins = 0, isG
                 <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--clr-text-soft)', marginTop: '2px' }}>{app.subtitle}</span>
               </button>
             ))}
+            <button
+  onClick={() => {
+    setMenuOpen(false);
+    onSelect('spacemath');
+  }}
+  style={{
+    display: 'block',
+    width: '100%',
+    textAlign: 'left',
+    padding: '10px 16px',
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    color: 'var(--clr-text)',
+    fontFamily: 'var(--font-body)',
+    fontSize: '0.95rem',
+    transition: 'background var(--transition)'
+  }}
+  onMouseEnter={e => e.target.style.background = 'var(--clr-hover-strong)'}
+  onMouseLeave={e => e.target.style.background = 'none'}
+>
+  <strong style={{ color: 'var(--clr-accent)' }}>
+    🚀 Space Math
+  </strong>
+
+  <span
+    style={{
+      display: 'block',
+      fontSize: '0.78rem',
+      color: 'var(--clr-text-soft)',
+      marginTop: '2px'
+    }}
+  >
+    Destroy enemy spaceships by solving math problems
+  </span>
+</button>
             <div style={{ height: '1px', background: 'var(--clr-border)', margin: '4px 0' }} />
 
             <button onClick={() => { setMenuOpen(false); onSelect('goalpractice') }} style={{
